@@ -39,7 +39,7 @@ export async function fetchTodos(accessToken: string, spreadsheetId: string): Pr
   await waitForGapi();
 
   // Google Sheets API を直接 fetch で呼び出す（gapi client の初期化問題を回避）
-  const range = 'Sheet1!A2:E'; // ヘッダー行を除外
+  const range = 'シート1!A2:E'; // ヘッダー行を除外
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(range)}`;
 
   const response = await fetch(url, {
@@ -95,7 +95,7 @@ export async function addTodo(
   ];
 
   // API URL を使用して直接リクエスト（POSTではなく、append機能）
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/Sheet1!A:E:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/シート1!A:E:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
 
   const response = await fetch(url, {
     method: 'POST',
@@ -124,7 +124,7 @@ export async function updateTodo(
   const rowNumber = parseInt(todo.id);
 
   // todo.id は行番号として保持
-  const range = `Sheet1!A${rowNumber}:E${rowNumber}`;
+  const range = `シート1!A${rowNumber}:E${rowNumber}`;
 
   const values = [
     [
@@ -163,7 +163,7 @@ export async function deleteTodo(
   todoId: string
 ): Promise<void> {
   const rowNumber = parseInt(todoId);
-  const range = `Sheet1!A${rowNumber}:E${rowNumber}`;
+  const range = `シート1!A${rowNumber}:E${rowNumber}`;
 
   // 空の値で更新して行をクリア
   const values = [['', '', '', '', '']];
